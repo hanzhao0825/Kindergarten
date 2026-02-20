@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kindergarten Kitchen - Prototype</title>
+    <title>Kindergarten Kitchen</title>
     <style>
         :root {
-            --bg-color: #fff9ed;
-            --text-color: #3d3b38;
-            --primary: #ff8b3d;
-            --secondary: #65c3ba;
-            --danger: #ff5e5e;
-            --success: #a0d468;
-            --border-radius: 12px;
+            --bg-color: #f4f1ea;
+            --text-color: #333;
+            --primary: #d35400;
+            --secondary: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
+            --success: #2ecc71;
+            --gray: #95a5a6;
+            --border-radius: 8px;
         }
 
         body {
@@ -24,32 +27,48 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-        }
-
-        h1 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
         }
 
         .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 960px;
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        /* ----- 餐桌区 (Kids Area) ----- */
-        .dining-area {
-            background: white;
+        .header {
+            text-align: center;
+            background-color: #fff;
+            padding: 15px;
             border-radius: var(--border-radius);
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+        }
+
+        .rules {
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+            background: #fff8e1;
+            padding: 10px;
+            border-left: 4px solid #ffca28;
+            margin: 0;
+        }
+
+        /* Dining Area */
+        .dining-area {
             display: flex;
             justify-content: space-around;
-            min-height: 250px;
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
         }
 
         .kid-station {
@@ -57,23 +76,25 @@
             flex-direction: column;
             align-items: center;
             width: 30%;
-            position: relative;
         }
 
         .speech-bubble {
-            background: #f0f0f0;
-            border-radius: 15px;
-            padding: 10px 15px;
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 12px;
             font-size: 14px;
-            margin-bottom: 15px;
-            position: relative;
-            text-align: center;
-            min-height: 40px;
+            min-height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 90%;
+            line-height: 1.4;
         }
+
         .speech-bubble::after {
             content: '';
             position: absolute;
@@ -82,67 +103,76 @@
             transform: translateX(-50%);
             border-width: 10px 10px 0;
             border-style: solid;
-            border-color: #f0f0f0 transparent transparent transparent;
+            border-color: #f1f2f6 transparent transparent transparent;
         }
 
         .kid-avatar {
-            font-size: 50px;
-            margin-bottom: 10px;
-            transition: transform 0.2s;
+            font-size: 60px;
+            margin-bottom: 15px;
         }
 
         .plate {
-            width: 80px;
-            height: 40px;
-            background: #e0e0e0;
+            width: 90px;
+            height: 45px;
+            background: #ecf0f1;
+            border: 3px solid #bdc3c7;
             border-radius: 50%;
-            border: 3px solid #ccc;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 30px;
+            font-size: 35px;
             cursor: pointer;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.2s;
         }
+
         .plate.highlight {
             border-color: var(--secondary);
-            background: #eafffc;
+            background: #e8f8f5;
+            transform: scale(1.05);
         }
 
         .status-icon {
             position: absolute;
-            top: 70px;
-            right: 20px;
-            font-size: 24px;
-            font-weight: bold;
+            bottom: -25px;
+            right: -15px;
+            font-size: 28px;
             display: none;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 5;
         }
 
-        /* ----- 厨房区 (Kitchen Area) ----- */
+        /* Kitchen Area */
         .kitchen-area {
             display: flex;
             gap: 20px;
         }
 
         .panel {
-            background: white;
-            border-radius: var(--border-radius);
+            background: #fff;
             padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
             flex: 1;
         }
 
         h2 {
-            font-size: 18px;
+            font-size: 16px;
             margin-top: 0;
-            border-bottom: 2px solid var(--bg-color);
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
             padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .item-grid {
+        .item-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
 
         .item {
@@ -150,476 +180,634 @@
             flex-direction: column;
             align-items: center;
             padding: 10px;
-            background: #fff;
-            border: 2px solid #eee;
-            border-radius: 8px;
+            background: #ecf0f1;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
             cursor: pointer;
-            transition: all 0.2s;
             user-select: none;
             width: 60px;
+            position: relative;
+            transition: background 0.2s;
         }
+
         .item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            border-color: var(--primary);
+            background: #e0e6ed;
         }
+
         .item.selected {
             border-color: var(--primary);
-            background: #fff3e0;
+            background: #fdf2e9;
         }
+
         .item-icon {
             font-size: 30px;
         }
+
         .item-name {
             font-size: 12px;
             margin-top: 5px;
-            text-align: center;
+            font-weight: bold;
         }
 
-        .cutting-board {
+        /* Cooking UI */
+        .cooking-board {
             flex: 1.5;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
+        .methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .method-btn {
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .method-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
         .craft-slots {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
         .slot {
-            width: 60px;
-            height: 60px;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
+            width: 70px;
+            height: 70px;
+            border: 2px dashed #95a5a6;
+            border-radius: var(--border-radius);
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 30px;
-            background: #fafafa;
+            font-size: 35px;
+            background: #fafbfc;
+            cursor: pointer;
         }
 
         .btn {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
+            padding: 12px 25px;
+            border-radius: 25px;
             font-size: 16px;
-            cursor: pointer;
             font-weight: bold;
+            cursor: pointer;
             transition: background 0.2s;
         }
+
         .btn:hover {
             background: #e67e22;
         }
-        .btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
+
+        .action-bars {
+            display: flex;
+            gap: 15px;
+            width: 100%;
         }
-        
+
         .btn-serve {
             background: var(--secondary);
             font-size: 20px;
-            padding: 15px 40px;
-            margin-top: 20px;
-            width: 100%;
-        }
-        .btn-serve:hover {
-            background: #4bb3aa;
+            flex: 3;
+            padding: 15px;
         }
 
-        /* Tooltip */
+        .btn-serve:hover {
+            background: #2ecc71;
+        }
+
+        .btn-reset {
+            background: var(--gray);
+            font-size: 16px;
+            flex: 1;
+            padding: 15px;
+        }
+
+        .btn-reset:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-next {
+            background: var(--warning);
+            color: #333;
+            font-size: 20px;
+            flex: 3;
+            padding: 15px;
+            display: none;
+        }
+
+        .btn-next:hover {
+            background: #f39c12;
+        }
+
+        /* Tooltips */
         .tooltip {
             position: relative;
-            display: inline-block;
         }
+
         .tooltip .tooltiptext {
             visibility: hidden;
-            width: 120px;
-            background-color: #555;
+            width: 140px;
+            background-color: #34495e;
             color: #fff;
             text-align: center;
             border-radius: 6px;
-            padding: 5px;
+            padding: 8px;
             position: absolute;
-            z-index: 1;
-            bottom: 125%;
+            z-index: 10;
+            bottom: 110%;
             left: 50%;
-            margin-left: -60px;
+            margin-left: -70px;
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: opacity 0.2s;
             font-size: 12px;
             pointer-events: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
         }
-        .item:hover .tooltiptext {
+
+        .tooltip:hover .tooltiptext {
             visibility: visible;
             opacity: 1;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 2px 5px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         #message-box {
             text-align: center;
             font-weight: bold;
             font-size: 18px;
-            margin-top: 15px;
-            height: 25px;
+            min-height: 25px;
+            margin-top: 10px;
         }
 
-        .tag-badge {
-            display: inline-block;
-            padding: 2px 4px;
-            margin: 2px;
-            border-radius: 4px;
-            font-size: 10px;
-            background: rgba(255,255,255,0.2);
+        .error-text {
+            color: var(--danger);
+        }
+
+        .success-text {
+            color: var(--success);
+        }
+
+        .info-text {
+            color: var(--primary);
         }
     </style>
 </head>
+
 <body>
 
-    <h1>幼稚园食堂 - 原型测试 0.1</h1>
-
     <div class="container">
-        
+        <div class="header">
+            <h1 id="level-title">幼稚园食堂</h1>
+            <p class="rules" id="level-desc">加载中...</p>
+        </div>
+
         <div class="dining-area" id="dining-area">
-            <!-- Kids will be rendered here via JS -->
+            <!-- Kids injected here -->
         </div>
 
         <div class="kitchen-area">
-            <!-- Inventory -->
             <div class="panel">
-                <h2>今日食材 (Inventory)</h2>
-                <div class="item-grid" id="inventory-grid">
-                    <!-- Ingredients rendered here -->
-                </div>
+                <h2>食材箱 (Inventory)</h2>
+                <div class="item-row" id="inventory-grid"></div>
             </div>
 
-            <!-- Crafting -->
-            <div class="panel cutting-board">
-                <h2>料理盆 (Cooking Pot)</h2>
+            <div class="panel cooking-board">
+                <h2>烹饪台 (Cooking)</h2>
+                <div class="methods" id="cooking-methods">
+                    <button class="method-btn active" id="btn-fry" onclick="setMethod('fry')">炒 (Fry)</button>
+                    <button class="method-btn" id="btn-bake" onclick="setMethod('bake')">烤箱 (Bake)</button>
+                    <button class="method-btn" id="btn-raw" onclick="setMethod('raw')">冷拌 (Mix)</button>
+                </div>
                 <div class="craft-slots">
                     <div class="slot" id="slot-1" onclick="clearSlot(1)"></div>
                     <div>+</div>
                     <div class="slot" id="slot-2" onclick="clearSlot(2)"></div>
                     <div>=</div>
-                    <div class="slot" id="slot-result" style="border-style: solid; border-color: var(--secondary);">?</div>
+                    <div class="slot" id="slot-result" style="border-color: #bdc3c7;">?</div>
                 </div>
-                <button class="btn" id="cook-btn" onclick="cook()">烹饪 (Cook!)</button>
+                <button class="btn" onclick="cook()">开始烹饪</button>
             </div>
 
-            <!-- Finished Dishes -->
             <div class="panel">
-                <h2>出餐口 (Finished Dishes)</h2>
-                <p style="font-size:12px; color:#666;">(点击菜品，再点击上面的餐盘上菜)</p>
-                <div class="item-grid" id="dishes-grid">
-                    <!-- Dishes rendered here -->
-                </div>
+                <h2>出餐口 (Dishes)</h2>
+                <div class="item-row" id="dishes-grid"></div>
             </div>
         </div>
 
-        <button class="btn btn-serve" onclick="serveAndCheck()">开饭！验证逻辑</button>
+        <div class="action-bars">
+            <button class="btn btn-reset" onclick="resetLevel()">🔄 重新开始 (Reset)</button>
+            <button class="btn btn-serve" id="btn-serve" onclick="serveAndCheck()">开饭！验证逻辑</button>
+            <button class="btn btn-next" id="btn-next" onclick="nextLevel()">进入下一关 ⏭️</button>
+        </div>
         <div id="message-box"></div>
     </div>
 
-<script>
-    // --- 1. Data Definitions ---
-    const TAGS = {
-        COLOR: { RED: '🟥红', GREEN: '🟩绿', YELLOW: '🟨黄', WHITE: '⬜白', BROWN: '🟫褐' },
-        TASTE: { SWEET: '🍬甜', SALTY: '🧂咸', SOUR: '🍋酸', SPICY: '🌶️辣' },
-        TYPE: { VEG: '🥬素', MEAT: '🥩肉', LIQUID: '🥣汤', SOLID: '🍞固' },
-        TEMP: { HOT: '♨️热', COLD: '❄️冷' }
-    };
+    <script>
+        // --- 1. Data Dictionary ---
+        const TAGS = {
+            COLOR: { RED: '🟥红', GREEN: '🟩绿', YELLOW: '🟨黄', WHITE: '⬜白', BROWN: '🟫褐' },
+            TASTE: { SWEET: '🍬甜', SALTY: '🧂咸', SOUR: '🍋酸', SPICY: '🌶️辣' },
+            TYPE: { VEG: '🥬素', MEAT: '🥩肉', CARB: '🍞碳水' },
+            TEMP: { HOT: '♨️热', COLD: '❄️冷' }
+        };
 
-    const INGREDIENTS = {
-        tomato: { id: 'tomato', name: '番茄', icon: '🍅', tags: [TAGS.COLOR.RED, TAGS.TASTE.SOUR, TAGS.TYPE.VEG] },
-        egg: { id: 'egg', name: '鸡蛋', icon: '🥚', tags: [TAGS.COLOR.WHITE, TAGS.COLOR.YELLOW, TAGS.TYPE.VEG] }, // Consider egg veg for now
-        beef: { id: 'beef', name: '牛肉', icon: '🥩', tags: [TAGS.COLOR.RED, TAGS.TYPE.MEAT] },
-        potato: { id: 'potato', name: '土豆', icon: '🥔', tags: [TAGS.COLOR.YELLOW, TAGS.TYPE.SOLID, TAGS.TYPE.VEG] },
-        lettuce: {id: 'lettuce', name: '生菜', icon: '🥬', tags: [TAGS.COLOR.GREEN, TAGS.TYPE.VEG, TAGS.TEMP.COLD, TAGS.TYPE.SOLID] }
-    };
+        const INGREDIENTS = {
+            tomato: { id: 'tomato', name: '番茄', icon: '🍅', tags: [TAGS.COLOR.RED, TAGS.TASTE.SOUR, TAGS.TYPE.VEG] },
+            egg: { id: 'egg', name: '鸡蛋', icon: '🥚', tags: [TAGS.COLOR.YELLOW, TAGS.COLOR.WHITE, TAGS.TYPE.VEG] },
+            beef: { id: 'beef', name: '生牛肉', icon: '🥩', tags: [TAGS.COLOR.RED, TAGS.TYPE.MEAT] },
+            potato: { id: 'potato', name: '土豆', icon: '🥔', tags: [TAGS.COLOR.YELLOW, TAGS.TYPE.VEG] },
+            lettuce: { id: 'lettuce', name: '生菜', icon: '🥬', tags: [TAGS.COLOR.GREEN, TAGS.TYPE.VEG] },
+            chili: { id: 'chili', name: '辣椒', icon: '🌶️', tags: [TAGS.COLOR.RED, TAGS.TASTE.SPICY, TAGS.TYPE.VEG] },
+            flour: { id: 'flour', name: '面团', icon: '🥟', tags: [TAGS.COLOR.WHITE, TAGS.TYPE.CARB] }
+        };
 
-    // Recipe Book: Key is sorted string of two ingredients
-    const RECIPES = {
-        'egg,tomato': { id: 'tomato_egg', name: '番茄炒蛋', icon: '🥘', tags: [TAGS.COLOR.RED, TAGS.COLOR.YELLOW, TAGS.TASTE.SOUR, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.VEG] },
-        'beef,tomato': { id: 'tomato_beef', name: '番茄牛腩', icon: '🍲', tags: [TAGS.COLOR.RED, TAGS.TASTE.SOUR, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.MEAT, TAGS.TYPE.LIQUID] },
-        'beef,potato': { id: 'beef_potato', name: '土豆炖牛腩', icon: '🍛', tags: [TAGS.COLOR.BROWN, TAGS.COLOR.YELLOW, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.MEAT, TAGS.TYPE.SOLID] },
-        'egg,lettuce': { id: 'salad', name: '蔬菜沙拉', icon: '🥗', tags: [TAGS.COLOR.GREEN, TAGS.COLOR.WHITE, TAGS.TASTE.SWEET, TAGS.TEMP.COLD, TAGS.TYPE.VEG] },
-        // Fallback or burnt food could be added here
-    };
+        const RECIPE_BASES = {
+            'beef,tomato': { name: '番茄牛腩', icon: '🍲' },
+            'beef,potato': { name: '土豆炖牛腩', icon: '🍛' },
+            'egg,tomato': { name: '番茄炒蛋', icon: '🥘' },
+            'egg,lettuce': { name: '蔬菜沙拉', icon: '🥗' },
+            'beef,chili': { name: '辣椒炒肉', icon: '🥓' },
+            'beef,flour': { name: '牛肉饼', icon: '🌮' },
+            'chili,egg': { name: '虎皮青椒煎蛋', icon: '🍳' },
+            'chili,tomato': { name: '生腌红椒茄', icon: '🥗' },
+            'flour,tomato': { name: '茄汁面', icon: '🍜' },
+            'egg,flour': { name: '鸡蛋饼', icon: '🥞' },
+        };
 
-    // --- 2. Game State ---
-    const STATE = {
-        inventory: ['tomato', 'egg', 'beef', 'tomato', 'potato', 'lettuce'], // Starting items
-        craftingSlots: [null, null],
-        finishedDishes: [], // Holds recipe objects
-        selectedDishIndex: null, // Which dish is currently picked up
-        kidsPlate: [null, null, null], // What dish each kid has
-        kidsDef: [
+        // --- 2. Levels Config ---
+        const LEVELS = [
             {
-                id: 0,
-                name: '小明',
-                avatar: '👦',
-                speech: '我要吃肉！绝对不吃绿色的东西！',
-                check: (plate, index, allPlates) => {
-                    if (!plate) return {ok: false, msg: '没饱'};
-                    if (!plate.tags.includes(TAGS.TYPE.MEAT)) return {ok: false, msg: '这没有肉！'};
-                    if (plate.tags.includes(TAGS.COLOR.GREEN)) return {ok: false, msg: '有绿色的！恶心！'};
-                    return {ok: true};
-                }
-            },
-            {
-                id: 1,
-                name: '小红',
-                avatar: '👧',
-                speech: '我只喜欢红色的食物，而且要是热的。',
-                check: (plate, index, allPlates) => {
-                    if (!plate) return {ok: false, msg: '没饱'};
-                    if (!plate.tags.includes(TAGS.COLOR.RED)) return {ok: false, msg: '这不是红色的'};
-                    if (!plate.tags.includes(TAGS.TEMP.HOT)) return {ok: false, msg: '太凉了'};
-                    return {ok: true};
-                }
-            },
-            {
-                id: 2,
-                name: '小刚',
-                avatar: '👶',
-                speech: '我想吃素的，但我不想和左边的小红吃一样颜色的！',
-                check: (plate, index, allPlates) => {
-                    if (!plate) return {ok: false, msg: '没饱'};
-                    if (!plate.tags.includes(TAGS.TYPE.VEG)) return {ok: false, msg: '我要吃素！'};
-                    
-                    const leftPlate = allPlates[1];
-                    if (leftPlate) {
-                        // Check if any color tag overlaps
-                        const myColors = plate.tags.filter(t => Object.values(TAGS.COLOR).includes(t));
-                        const leftColors = leftPlate.tags.filter(t => Object.values(TAGS.COLOR).includes(t));
-                        const overlap = myColors.some(c => leftColors.includes(c));
-                        if (overlap) return {ok: false, msg: '跟小红颜色一样，我不要！'};
+                title: "Level 1: 基础配餐",
+                desc: "<strong>规则：</strong>选择两个食材进行烹饪，做成菜喂给对应的小朋友。如果不满意可以点击菜品退回，如果把食材浪费了做错了，点击左下角【重新开始】！",
+                inventory: ['tomato', 'egg', 'beef', 'potato', 'lettuce', 'egg'],
+                allowedMethods: ['fry'], // Only fry is needed here, though raw works too. Let's allow all for freedom.
+                kids: [
+                    {
+                        name: '小明', avatar: '👦', speech: '我要吃肉！绝对不吃绿色的东西！',
+                        check: (p) => (!p) ? { ok: false, msg: '饿' } :
+                            (!p.tags.includes(TAGS.TYPE.MEAT)) ? { ok: false, msg: '这不是肉！' } :
+                                (p.tags.includes(TAGS.COLOR.GREEN)) ? { ok: false, msg: '有绿色的恶心东西！' } : { ok: true }
+                    },
+                    {
+                        name: '小红', avatar: '👧', speech: '我只喜欢红色的食物，而且要是热的。',
+                        check: (p) => (!p) ? { ok: false, msg: '饿' } :
+                            (!p.tags.includes(TAGS.COLOR.RED)) ? { ok: false, msg: '这不是红色！' } :
+                                (!p.tags.includes(TAGS.TEMP.HOT)) ? { ok: false, msg: '太凉了！' } : { ok: true }
+                    },
+                    {
+                        name: '小刚', avatar: '👶', speech: '我想吃素的，但我今天最讨厌红色的东西！一点也不能有！',
+                        check: (p, i, all) => {
+                            if (!p) return { ok: false, msg: '饿' };
+                            if (!p.tags.includes(TAGS.TYPE.VEG)) return { ok: false, msg: '我要吃素！' };
+                            if (p.tags.includes(TAGS.COLOR.RED)) return { ok: false, msg: '有红色的！拿走！' };
+                            return { ok: true };
+                        }
                     }
-                    return {ok: true};
-                }
+                ]
+            },
+            {
+                title: "Level 2: 逻辑与变异",
+                desc: "<strong>规则：</strong>试试不同的烹饪方式。注意：<strong>【烤箱】会吞噬原有的颜色标签，变为褐色！</strong>所有人必须同时满足，小心触发连锁反应！",
+                inventory: ['tomato', 'chili', 'beef', 'egg', 'egg', 'flour'],
+                allowedMethods: ['fry', 'bake', 'raw'],
+                kids: [
+                    {
+                        name: '壮壮', avatar: '👦', speech: '我要吃肉！而且我隔壁必须有人陪我吃辣的，我才吃得下！',
+                        check: (p, i, all) => {
+                            if (!p) return { ok: false, msg: '没饱' };
+                            if (!p.tags.includes(TAGS.TYPE.MEAT)) return { ok: false, msg: '要肉！' };
+                            const l = all[i - 1], r = all[i + 1];
+                            let spicyNeighbor = false;
+                            if (l && l.tags.includes(TAGS.TASTE.SPICY)) spicyNeighbor = true;
+                            if (r && r.tags.includes(TAGS.TASTE.SPICY)) spicyNeighbor = true;
+                            if (!spicyNeighbor) return { ok: false, msg: '没人陪我吃辣！' };
+                            return { ok: true };
+                        }
+                    },
+                    {
+                        name: '小美', avatar: '👧', speech: '我感冒了，绝不碰红色的东西，也不吃肉。',
+                        check: (p) => {
+                            if (!p) return { ok: false, msg: '没饱' };
+                            if (p.tags.includes(TAGS.COLOR.RED)) return { ok: false, msg: '有红色！' };
+                            if (p.tags.includes(TAGS.TYPE.MEAT)) return { ok: false, msg: '有肉！' };
+                            return { ok: true };
+                        }
+                    },
+                    {
+                        name: '皮皮', avatar: '👶', speech: '我很无聊！我们三个人吃的菜，互相之间颜色绝不能有任何重复的！',
+                        check: (p, index, all) => {
+                            if (!p) return { ok: false, msg: '没饱' };
+                            let myColors = p.tags.filter(t => Object.values(TAGS.COLOR).includes(t));
+                            let othersColors = [];
+                            all.forEach((plate, i) => {
+                                if (i !== index && plate) {
+                                    othersColors.push(...plate.tags.filter(t => Object.values(TAGS.COLOR).includes(t)));
+                                }
+                            });
+                            for (let c of myColors) {
+                                if (othersColors.includes(c)) return { ok: false, msg: `我和别人撞色了（${c}）！` };
+                            }
+                            return { ok: true };
+                        }
+                    }
+                ]
             }
-        ]
-    };
+        ];
 
-    // --- 3. Rendering Logic ---
+        let currentLevelIndex = 0;
 
-    function renderTags(tags) {
-        return tags.map(t => `<span class="tag-badge">${t}</span>`).join('');
-    }
+        // --- 3. Game State ---
+        const STATE = {
+            inventory: [],
+            craftingSlots: [null, null],
+            cookingMethod: 'fry',
+            finishedDishes: [],
+            selectedDishIndex: null,
+            kidsPlate: [null, null, null],
+            kidsDef: []
+        };
 
-    function renderInventory() {
-        const grid = document.getElementById('inventory-grid');
-        grid.innerHTML = '';
-        STATE.inventory.forEach((itemKey, index) => {
-            const item = INGREDIENTS[itemKey];
-            const div = document.createElement('div');
-            div.className = 'item tooltip';
-            div.innerHTML = `
-                <span class="item-icon">${item.icon}</span>
-                <span class="item-name">${item.name}</span>
-                <span class="tooltiptext">${item.name}<br>${renderTags(item.tags)}</span>
-            `;
-            div.onclick = () => selectForCrafting(index, itemKey);
-            grid.appendChild(div);
-        });
-    }
+        function loadLevel(idx) {
+            if (idx >= LEVELS.length) {
+                document.querySelector('.container').innerHTML = `<div class="header"><h1>🎉 你通关了所有原型测试！🎉</h1><p>感谢试玩！逻辑引擎验证成功！</p></div>`;
+                return;
+            }
 
-    function renderCrafting() {
-        const s1 = document.getElementById('slot-1');
-        const s2 = document.getElementById('slot-2');
-        s1.innerHTML = STATE.craftingSlots[0] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[0]]].icon : '';
-        s2.innerHTML = STATE.craftingSlots[1] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[1]]].icon : '';
-        
-        document.getElementById('slot-result').innerHTML = '?';
-    }
+            const data = LEVELS[idx];
+            document.getElementById('level-title').innerText = data.title;
+            document.getElementById('level-desc').innerHTML = data.desc;
 
-    function renderDishes() {
-        const grid = document.getElementById('dishes-grid');
-        grid.innerHTML = '';
-        STATE.finishedDishes.forEach((dish, index) => {
-            const div = document.createElement('div');
-            div.className = `item tooltip ${STATE.selectedDishIndex === index ? 'selected' : ''}`;
-            div.innerHTML = `
-                <span class="item-icon">${dish.icon}</span>
-                <span class="item-name">${dish.name}</span>
-                <span class="tooltiptext">${dish.name}<br>${renderTags(dish.tags)}</span>
-            `;
-            div.onclick = () => selectDishForServing(index);
-            grid.appendChild(div);
-        });
-    }
-
-    function renderKids() {
-        const area = document.getElementById('dining-area');
-        area.innerHTML = '';
-        STATE.kidsDef.forEach((kid, index) => {
-            const plateContent = STATE.kidsPlate[index] ? STATE.kidsPlate[index].icon : '';
-            
-            // Check if holding a dish, highlight empty plates
-            const highlightClass = (STATE.selectedDishIndex !== null && !STATE.kidsPlate[index]) ? 'highlight' : '';
-
-            const station = document.createElement('div');
-            station.className = 'kid-station';
-            station.innerHTML = `
-                <div class="speech-bubble">${kid.speech}</div>
-                <div class="kid-avatar" id="avatar-${index}">${kid.avatar}</div>
-                <div class="plate ${highlightClass}" onclick="placeDishOnPlate(${index})">
-                    ${plateContent}
-                </div>
-                <div class="status-icon" id="status-${index}"></div>
-            `;
-            area.appendChild(station);
-        });
-    }
-
-    function updateAll() {
-        renderInventory();
-        renderCrafting();
-        renderDishes();
-        renderKids();
-    }
-
-    // --- 4. Interactions ---
-
-    function selectForCrafting(invIndex, itemKey) {
-        // Prevent selecting same slot
-        if (STATE.craftingSlots[0] === invIndex || STATE.craftingSlots[1] === invIndex) return;
-
-        if (STATE.craftingSlots[0] === null) {
-            STATE.craftingSlots[0] = invIndex;
-        } else if (STATE.craftingSlots[1] === null) {
-            STATE.craftingSlots[1] = invIndex;
-        }
-        updateAll();
-    }
-
-    function clearSlot(slotId) {
-        STATE.craftingSlots[slotId - 1] = null;
-        updateAll();
-    }
-
-    function cook() {
-        if (STATE.craftingSlots[0] === null || STATE.craftingSlots[1] === null) {
-            showMessage("需要两个食材！", "var(--danger)");
-            return;
-        }
-
-        const item1 = STATE.inventory[STATE.craftingSlots[0]];
-        const item2 = STATE.inventory[STATE.craftingSlots[1]];
-        
-        // Sort keys to match recipe dict
-        const recipeKey = [item1, item2].sort().join(',');
-        const recipe = RECIPES[recipeKey];
-
-        if (recipe) {
-            // Success
-            STATE.finishedDishes.push({...recipe});
-            
-            // Remove ingredients (reverse order so splice index doesn't shift)
-            const sortedIndices = [...STATE.craftingSlots].sort((a,b)=>b-a);
-            STATE.inventory.splice(sortedIndices[0], 1);
-            STATE.inventory.splice(sortedIndices[1], 1);
-
-            document.getElementById('slot-result').innerHTML = recipe.icon;
-            showMessage(`做出了 [${recipe.name}] !`, "var(--success)");
-            
+            // Reset state
+            STATE.inventory = [...data.inventory];
             STATE.craftingSlots = [null, null];
-            setTimeout(updateAll, 600); // Wait a bit to show result
-            updateAll();
-        } else {
-            // Dark cuisine
-            showMessage("黑暗料理！这两个不能组在一起！", "var(--danger)");
-            STATE.craftingSlots = [null, null];
-            updateAll();
-        }
-    }
-
-    function selectDishForServing(index) {
-        if (STATE.selectedDishIndex === index) {
-            STATE.selectedDishIndex = null; // deselect
-        } else {
-            STATE.selectedDishIndex = index;
-        }
-        updateAll();
-    }
-
-    function placeDishOnPlate(kidIndex) {
-        // If holding a dish and plate is empty
-        if (STATE.selectedDishIndex !== null && !STATE.kidsPlate[kidIndex]) {
-            const dish = STATE.finishedDishes[STATE.selectedDishIndex];
-            STATE.kidsPlate[kidIndex] = dish;
-            STATE.finishedDishes.splice(STATE.selectedDishIndex, 1);
+            STATE.finishedDishes = [];
             STATE.selectedDishIndex = null;
-            updateAll();
-        } 
-        // If plate is not empty, return dish to tray
-        else if (STATE.kidsPlate[kidIndex]) {
-            STATE.finishedDishes.push(STATE.kidsPlate[kidIndex]);
-            STATE.kidsPlate[kidIndex] = null;
-            updateAll();
+            STATE.kidsPlate = new Array(data.kids.length).fill(null);
+            STATE.kidsDef = data.kids;
+
+            // Show/hide methods (for progression)
+            document.getElementById('btn-bake').style.display = data.allowedMethods.includes('bake') ? 'inline-block' : 'none';
+            document.getElementById('btn-raw').style.display = data.allowedMethods.includes('raw') ? 'inline-block' : 'none';
+            setMethod('fry');
+
+            // Toggle buttons
+            document.getElementById('btn-serve').style.display = 'block';
+            document.getElementById('btn-next').style.display = 'none';
+
+            msg(`加载完成: ${data.title}`, "info");
+            renderAll();
         }
-    }
 
-    function showMessage(msg, color) {
-        const box = document.getElementById('message-box');
-        box.innerText = msg;
-        box.style.color = color;
-        setTimeout(() => box.innerText = '', 3000);
-    }
+        function resetLevel() {
+            loadLevel(currentLevelIndex);
+            msg("已重新开始当前关卡！", "warning");
+        }
 
-    // --- 5. Core Game Loop Validation ---
+        function nextLevel() {
+            currentLevelIndex++;
+            loadLevel(currentLevelIndex);
+        }
 
-    function serveAndCheck() {
-        let allPassed = true;
+        // --- 4. Rendering ---
+        function getTagHTML(tags) {
+            return tags.map(t => `<span class="tag-badge">${t}</span>`).join('');
+        }
 
-        STATE.kidsDef.forEach((kid, i) => {
-            const statusIcon = document.getElementById(`status-${i}`);
-            const avatar = document.getElementById(`avatar-${i}`);
-            
-            const result = kid.check(STATE.kidsPlate[i], i, STATE.kidsPlate);
-            
-            statusIcon.style.display = 'block';
-            if (result.ok) {
-                statusIcon.innerHTML = '✅';
-                statusIcon.style.color = 'var(--success)';
-                avatar.innerHTML = '😍'; // happy
-            } else {
-                statusIcon.innerHTML = '💢';
-                statusIcon.style.color = 'var(--danger)';
-                avatar.innerHTML = '😡'; // angry
-                console.log(`Kid ${kid.name} failed: ${result.msg}`);
-                
-                // Show tooltip with failure reason temp
-                const bubble = document.querySelectorAll('.speech-bubble')[i];
-                const orig = bubble.innerHTML;
-                bubble.innerHTML = `<span style="color:red; font-weight:bold;">${result.msg}</span>`;
-                setTimeout(() => bubble.innerHTML = orig, 3000);
+        function renderAll() {
+            // Inventory
+            const invGrid = document.getElementById('inventory-grid');
+            invGrid.innerHTML = '';
+            STATE.inventory.forEach((key, i) => {
+                const item = INGREDIENTS[key];
+                invGrid.innerHTML += `
+                <div class="item tooltip" onclick="addSlot(${i})">
+                    <div class="item-icon">${item.icon}</div>
+                    <div class="item-name">${item.name}</div>
+                    <div class="tooltiptext">${item.name}<br>${getTagHTML(item.tags)}</div>
+                </div>
+            `;
+            });
 
-                allPassed = false;
+            // Crafting
+            const s1 = document.getElementById('slot-1');
+            const s2 = document.getElementById('slot-2');
+            s1.innerHTML = STATE.craftingSlots[0] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[0]]].icon : '';
+            s2.innerHTML = STATE.craftingSlots[1] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[1]]].icon : '';
+
+            // Dishes
+            const dishGrid = document.getElementById('dishes-grid');
+            dishGrid.innerHTML = '';
+            STATE.finishedDishes.forEach((dish, i) => {
+                const cls = STATE.selectedDishIndex === i ? 'item tooltip selected' : 'item tooltip';
+                dishGrid.innerHTML += `
+                <div class="${cls}" onclick="selectDish(${i})">
+                    <div class="item-icon">${dish.icon}</div>
+                    <div class="item-name">${dish.name}</div>
+                    <div class="tooltiptext">${dish.name}<br>${getTagHTML(dish.tags)}</div>
+                </div>
+            `;
+            });
+
+            // Kids
+            const area = document.getElementById('dining-area');
+            area.innerHTML = '';
+            STATE.kidsDef.forEach((kid, i) => {
+                const dishIcon = STATE.kidsPlate[i] ? STATE.kidsPlate[i].icon : '';
+                const highlight = (STATE.selectedDishIndex !== null && !STATE.kidsPlate[i]) ? 'highlight' : '';
+
+                area.innerHTML += `
+                <div class="kid-station">
+                    <div class="speech-bubble" id="bubble-${i}">${kid.speech}</div>
+                    <div class="kid-avatar" id="avatar-${i}">${kid.avatar}</div>
+                    <div class="plate ${highlight}" onclick="plateClick(${i})">
+                        ${dishIcon}
+                        <div class="status-icon" id="status-${i}"></div>
+                    </div>
+                </div>
+            `;
+            });
+        }
+
+        // --- 5. Logic Operations ---
+        function setMethod(m) {
+            STATE.cookingMethod = m;
+            document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${m}`).classList.add('active');
+        }
+
+        function addSlot(invIndex) {
+            if (STATE.craftingSlots[0] === invIndex || STATE.craftingSlots[1] === invIndex) return;
+            if (STATE.craftingSlots[0] === null) STATE.craftingSlots[0] = invIndex;
+            else if (STATE.craftingSlots[1] === null) STATE.craftingSlots[1] = invIndex;
+            renderAll();
+        }
+
+        function clearSlot(id) {
+            STATE.craftingSlots[id - 1] = null;
+            renderAll();
+        }
+
+        function cook() {
+            if (STATE.craftingSlots[0] === null || STATE.craftingSlots[1] === null) {
+                msg("需要两个食材！", "error"); return;
             }
 
-            // reset face after a while
-            setTimeout(() => {
-                avatar.innerHTML = kid.avatar;
-                statusIcon.style.display = 'none';
-            }, 3000);
-        });
+            const i1 = STATE.inventory[STATE.craftingSlots[0]];
+            const i2 = STATE.inventory[STATE.craftingSlots[1]];
+            const key = [i1, i2].sort().join(',');
 
-        if (allPassed) {
-            showMessage("太棒了！所有小朋友都吃得非常开心！过关！", "var(--success)");
-            // Confetti or next level logic could go here
-        } else {
-            showMessage("有小朋友不满意哦，把菜拿回来重新分配试试！", "var(--danger)");
+            let base = RECIPE_BASES[key];
+            if (!base) {
+                // Dark cuisine -> you have to reset
+                msg("这两种食材组成了黑暗料理，锅报废了！请重置关卡！", "error");
+                STATE.craftingSlots = [null, null];
+
+                // Remove ingredients from inventory to force reset
+                const indices = [...STATE.craftingSlots].sort((a, b) => b - a);
+                //STATE.inventory.splice(indices[0], 1);
+                //STATE.inventory.splice(indices[1], 1);
+                renderAll();
+                return;
+            }
+
+            // Tag Generation
+            let rawTags = [...INGREDIENTS[i1].tags, ...INGREDIENTS[i2].tags];
+            let finalTags = [...new Set(rawTags)];
+
+            // Mutations
+            let prefix = "";
+            if (STATE.cookingMethod === 'fry') {
+                prefix = "炒";
+                finalTags.push(TAGS.TEMP.HOT);
+                finalTags.push(TAGS.TASTE.SALTY);
+            } else if (STATE.cookingMethod === 'bake') {
+                prefix = "烤";
+                finalTags.push(TAGS.TEMP.HOT);
+                finalTags = finalTags.filter(t => !Object.values(TAGS.COLOR).includes(t));
+                finalTags.push(TAGS.COLOR.BROWN);
+            } else if (STATE.cookingMethod === 'raw') {
+                prefix = "全生";
+                if (i1 !== 'flour' && i2 !== 'flour') {
+                    prefix = "凉拌";
+                }
+                finalTags.push(TAGS.TEMP.COLD);
+            }
+
+            const newDish = {
+                id: 'dish_' + Date.now(),
+                icon: base.icon,
+                name: prefix + base.name,
+                tags: finalTags
+            };
+
+            STATE.finishedDishes.push(newDish);
+
+            // Remove from inventory
+            const indices = [...STATE.craftingSlots].sort((a, b) => b - a);
+            STATE.inventory.splice(indices[0], 1);
+            STATE.inventory.splice(indices[1], 1);
+            STATE.craftingSlots = [null, null];
+
+            msg(`做出了 [${newDish.name}] !`, "success");
+            renderAll();
         }
-    }
 
-    // Init
-    updateAll();
+        function selectDish(i) {
+            STATE.selectedDishIndex = STATE.selectedDishIndex === i ? null : i;
+            renderAll();
+        }
 
-</script>
+        function plateClick(i) {
+            if (STATE.selectedDishIndex !== null && !STATE.kidsPlate[i]) {
+                STATE.kidsPlate[i] = STATE.finishedDishes.splice(STATE.selectedDishIndex, 1)[0];
+                STATE.selectedDishIndex = null;
+            } else if (STATE.kidsPlate[i]) {
+                STATE.finishedDishes.push(STATE.kidsPlate[i]);
+                STATE.kidsPlate[i] = null;
+            }
+            renderAll();
+        }
+
+        function msg(text, type) {
+            const d = document.getElementById('message-box');
+            d.innerText = text;
+            d.className = type + '-text';
+            setTimeout(() => d.innerText = '', 4000);
+        }
+
+        function serveAndCheck() {
+            let allPlatesFilled = true;
+            for (let i = 0; i < STATE.kidsDef.length; i++) {
+                if (!STATE.kidsPlate[i]) allPlatesFilled = false;
+            }
+            if (!allPlatesFilled) {
+                msg("有人还没分到菜呢，或者食材被浪费了！如果食材不够，请点击重新开始。", "error");
+                return;
+            }
+
+            let pass = true;
+            STATE.kidsDef.forEach((kid, i) => {
+                const res = kid.check(STATE.kidsPlate[i], i, STATE.kidsPlate);
+                const icon = document.getElementById(`status-${i}`);
+                const ava = document.getElementById(`avatar-${i}`);
+
+                icon.style.display = 'block';
+                if (res.ok) {
+                    icon.innerHTML = '✅';
+                    ava.innerHTML = '😍';
+                } else {
+                    icon.innerHTML = '❌';
+                    ava.innerHTML = '😡';
+
+                    const bub = document.getElementById(`bubble-${i}`);
+                    const orig = bub.innerHTML;
+                    bub.innerHTML = `<span style="color:red;font-weight:bold">${res.msg}</span>`;
+                    setTimeout(() => bub.innerHTML = orig, 4000);
+                    pass = false;
+                }
+                setTimeout(() => {
+                    icon.style.display = 'none';
+                    ava.innerHTML = kid.avatar;
+                }, 4000);
+            });
+
+            if (pass) {
+                msg("太完美了！所有逻辑校验通过！", "success");
+                document.getElementById('btn-serve').style.display = 'none';
+                document.getElementById('btn-next').style.display = 'block';
+            } else {
+                msg("有人不开心！根据气泡提示重发，或左下角重新开始组合！", "error");
+            }
+        }
+
+        // Startup
+        loadLevel(0);
+
+    </script>
 </body>
+
 </html>
