@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindergarten Kitchen - Prototype</title>
+    <style>
+        :root {
+            --bg-color: #fff9ed;
+            --text-color: #3d3b38;
+            --primary: #ff8b3d;
+            --secondary: #65c3ba;
+            --danger: #ff5e5e;
+            --success: #a0d468;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ----- 餐桌区 (Kids Area) ----- */
+        .dining-area {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            min-height: 250px;
+        }
+
+        .kid-station {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+            position: relative;
+        }
+
+        .speech-bubble {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 10px 15px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            position: relative;
+            text-align: center;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #f0f0f0 transparent transparent transparent;
+        }
+
+        .kid-avatar {
+            font-size: 50px;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+
+        .plate {
+            width: 80px;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            border: 3px solid #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .plate.highlight {
+            border-color: var(--secondary);
+            background: #eafffc;
+        }
+
+        .status-icon {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* ----- 厨房区 (Kitchen Area) ----- */
+        .kitchen-area {
+            display: flex;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .item-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            width: 60px;
+        }
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        .item.selected {
+            border-color: var(--primary);
+            background: #fff3e0;
+        }
+        .item-icon {
+            font-size: 30px;
+        }
+        .item-name {
+            font-size: 12px;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .cutting-board {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .craft-slots {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .slot {
+            width: 60px;
+            height: 60px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            background: #fafafa;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #e67e22;
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn-serve {
+            background: var(--secondary);
+            font-size: 20px;
+            padding: 15px 40px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .btn-serve:hover {
+            background: #4bb3aa;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            pointer-events: none;
+        }
+        .item:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #message-box {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 15px;
+            height: 25px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 2px 4px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>幼稚园食堂 - 原型测试 0.1</h1>
+
+    <div class="container">
+        
+        <div class="dining-area" id="dining-area">
+            <!-- Kids will be rendered here via JS -->
+        </div>
+
+        <div class="kitchen-area">
+            <!-- Inventory -->
+            <div class="panel">
+                <h2>今日食材 (Inventory)</h2>
+                <div class="item-grid" id="inventory-grid">
+                    <!-- Ingredients rendered here -->
+                </div>
+            </div>
+
+            <!-- Crafting -->
+            <div class="panel cutting-board">
+                <h2>料理盆 (Cooking Pot)</h2>
+                <div class="craft-slots">
+                    <div class="slot" id="slot-1" onclick="clearSlot(1)"></div>
+                    <div>+</div>
+                    <div class="slot" id="slot-2" onclick="clearSlot(2)"></div>
+                    <div>=</div>
+                    <div class="slot" id="slot-result" style="border-style: solid; border-color: var(--secondary);">?</div>
+                </div>
+                <button class="btn" id="cook-btn" onclick="cook()">烹饪 (Cook!)</button>
+            </div>
+
+            <!-- Finished Dishes -->
+            <div class="panel">
+                <h2>出餐口 (Finished Dishes)</h2>
+                <p style="font-size:12px; color:#666;">(点击菜品，再点击上面的餐盘上菜)</p>
+                <div class="item-grid" id="dishes-grid">
+                    <!-- Dishes rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-serve" onclick="serveAndCheck()">开饭！验证逻辑</button>
+        <div id="message-box"></div>
+    </div>
+
+<script>
+    // --- 1. Data Definitions ---
+    const TAGS = {
+        COLOR: { RED: '🟥红', GREEN: '🟩绿', YELLOW: '🟨黄', WHITE: '⬜白', BROWN: '🟫褐' },
+        TASTE: { SWEET: '🍬甜', SALTY: '🧂咸', SOUR: '🍋酸', SPICY: '🌶️辣' },
+        TYPE: { VEG: '🥬素', MEAT: '🥩肉', LIQUID: '🥣汤', SOLID: '🍞固' },
+        TEMP: { HOT: '♨️热', COLD: '❄️冷' }
+    };
+
+    const INGREDIENTS = {
+        tomato: { id: 'tomato', name: '番茄', icon: '🍅', tags: [TAGS.COLOR.RED, TAGS.TASTE.SOUR, TAGS.TYPE.VEG] },
+        egg: { id: 'egg', name: '鸡蛋', icon: '🥚', tags: [TAGS.COLOR.WHITE, TAGS.COLOR.YELLOW, TAGS.TYPE.VEG] }, // Consider egg veg for now
+        beef: { id: 'beef', name: '牛肉', icon: '🥩', tags: [TAGS.COLOR.RED, TAGS.TYPE.MEAT] },
+        potato: { id: 'potato', name: '土豆', icon: '🥔', tags: [TAGS.COLOR.YELLOW, TAGS.TYPE.SOLID, TAGS.TYPE.VEG] },
+        lettuce: {id: 'lettuce', name: '生菜', icon: '🥬', tags: [TAGS.COLOR.GREEN, TAGS.TYPE.VEG, TAGS.TEMP.COLD, TAGS.TYPE.SOLID] }
+    };
+
+    // Recipe Book: Key is sorted string of two ingredients
+    const RECIPES = {
+        'egg,tomato': { id: 'tomato_egg', name: '番茄炒蛋', icon: '🥘', tags: [TAGS.COLOR.RED, TAGS.COLOR.YELLOW, TAGS.TASTE.SOUR, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.VEG] },
+        'beef,tomato': { id: 'tomato_beef', name: '番茄牛腩', icon: '🍲', tags: [TAGS.COLOR.RED, TAGS.TASTE.SOUR, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.MEAT, TAGS.TYPE.LIQUID] },
+        'beef,potato': { id: 'beef_potato', name: '土豆炖牛腩', icon: '🍛', tags: [TAGS.COLOR.BROWN, TAGS.COLOR.YELLOW, TAGS.TASTE.SALTY, TAGS.TEMP.HOT, TAGS.TYPE.MEAT, TAGS.TYPE.SOLID] },
+        'egg,lettuce': { id: 'salad', name: '蔬菜沙拉', icon: '🥗', tags: [TAGS.COLOR.GREEN, TAGS.COLOR.WHITE, TAGS.TASTE.SWEET, TAGS.TEMP.COLD, TAGS.TYPE.VEG] },
+        // Fallback or burnt food could be added here
+    };
+
+    // --- 2. Game State ---
+    const STATE = {
+        inventory: ['tomato', 'egg', 'beef', 'tomato', 'potato', 'lettuce'], // Starting items
+        craftingSlots: [null, null],
+        finishedDishes: [], // Holds recipe objects
+        selectedDishIndex: null, // Which dish is currently picked up
+        kidsPlate: [null, null, null], // What dish each kid has
+        kidsDef: [
+            {
+                id: 0,
+                name: '小明',
+                avatar: '👦',
+                speech: '我要吃肉！绝对不吃绿色的东西！',
+                check: (plate, index, allPlates) => {
+                    if (!plate) return {ok: false, msg: '没饱'};
+                    if (!plate.tags.includes(TAGS.TYPE.MEAT)) return {ok: false, msg: '这没有肉！'};
+                    if (plate.tags.includes(TAGS.COLOR.GREEN)) return {ok: false, msg: '有绿色的！恶心！'};
+                    return {ok: true};
+                }
+            },
+            {
+                id: 1,
+                name: '小红',
+                avatar: '👧',
+                speech: '我只喜欢红色的食物，而且要是热的。',
+                check: (plate, index, allPlates) => {
+                    if (!plate) return {ok: false, msg: '没饱'};
+                    if (!plate.tags.includes(TAGS.COLOR.RED)) return {ok: false, msg: '这不是红色的'};
+                    if (!plate.tags.includes(TAGS.TEMP.HOT)) return {ok: false, msg: '太凉了'};
+                    return {ok: true};
+                }
+            },
+            {
+                id: 2,
+                name: '小刚',
+                avatar: '👶',
+                speech: '我想吃素的，但我不想和左边的小红吃一样颜色的！',
+                check: (plate, index, allPlates) => {
+                    if (!plate) return {ok: false, msg: '没饱'};
+                    if (!plate.tags.includes(TAGS.TYPE.VEG)) return {ok: false, msg: '我要吃素！'};
+                    
+                    const leftPlate = allPlates[1];
+                    if (leftPlate) {
+                        // Check if any color tag overlaps
+                        const myColors = plate.tags.filter(t => Object.values(TAGS.COLOR).includes(t));
+                        const leftColors = leftPlate.tags.filter(t => Object.values(TAGS.COLOR).includes(t));
+                        const overlap = myColors.some(c => leftColors.includes(c));
+                        if (overlap) return {ok: false, msg: '跟小红颜色一样，我不要！'};
+                    }
+                    return {ok: true};
+                }
+            }
+        ]
+    };
+
+    // --- 3. Rendering Logic ---
+
+    function renderTags(tags) {
+        return tags.map(t => `<span class="tag-badge">${t}</span>`).join('');
+    }
+
+    function renderInventory() {
+        const grid = document.getElementById('inventory-grid');
+        grid.innerHTML = '';
+        STATE.inventory.forEach((itemKey, index) => {
+            const item = INGREDIENTS[itemKey];
+            const div = document.createElement('div');
+            div.className = 'item tooltip';
+            div.innerHTML = `
+                <span class="item-icon">${item.icon}</span>
+                <span class="item-name">${item.name}</span>
+                <span class="tooltiptext">${item.name}<br>${renderTags(item.tags)}</span>
+            `;
+            div.onclick = () => selectForCrafting(index, itemKey);
+            grid.appendChild(div);
+        });
+    }
+
+    function renderCrafting() {
+        const s1 = document.getElementById('slot-1');
+        const s2 = document.getElementById('slot-2');
+        s1.innerHTML = STATE.craftingSlots[0] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[0]]].icon : '';
+        s2.innerHTML = STATE.craftingSlots[1] !== null ? INGREDIENTS[STATE.inventory[STATE.craftingSlots[1]]].icon : '';
+        
+        document.getElementById('slot-result').innerHTML = '?';
+    }
+
+    function renderDishes() {
+        const grid = document.getElementById('dishes-grid');
+        grid.innerHTML = '';
+        STATE.finishedDishes.forEach((dish, index) => {
+            const div = document.createElement('div');
+            div.className = `item tooltip ${STATE.selectedDishIndex === index ? 'selected' : ''}`;
+            div.innerHTML = `
+                <span class="item-icon">${dish.icon}</span>
+                <span class="item-name">${dish.name}</span>
+                <span class="tooltiptext">${dish.name}<br>${renderTags(dish.tags)}</span>
+            `;
+            div.onclick = () => selectDishForServing(index);
+            grid.appendChild(div);
+        });
+    }
+
+    function renderKids() {
+        const area = document.getElementById('dining-area');
+        area.innerHTML = '';
+        STATE.kidsDef.forEach((kid, index) => {
+            const plateContent = STATE.kidsPlate[index] ? STATE.kidsPlate[index].icon : '';
+            
+            // Check if holding a dish, highlight empty plates
+            const highlightClass = (STATE.selectedDishIndex !== null && !STATE.kidsPlate[index]) ? 'highlight' : '';
+
+            const station = document.createElement('div');
+            station.className = 'kid-station';
+            station.innerHTML = `
+                <div class="speech-bubble">${kid.speech}</div>
+                <div class="kid-avatar" id="avatar-${index}">${kid.avatar}</div>
+                <div class="plate ${highlightClass}" onclick="placeDishOnPlate(${index})">
+                    ${plateContent}
+                </div>
+                <div class="status-icon" id="status-${index}"></div>
+            `;
+            area.appendChild(station);
+        });
+    }
+
+    function updateAll() {
+        renderInventory();
+        renderCrafting();
+        renderDishes();
+        renderKids();
+    }
+
+    // --- 4. Interactions ---
+
+    function selectForCrafting(invIndex, itemKey) {
+        // Prevent selecting same slot
+        if (STATE.craftingSlots[0] === invIndex || STATE.craftingSlots[1] === invIndex) return;
+
+        if (STATE.craftingSlots[0] === null) {
+            STATE.craftingSlots[0] = invIndex;
+        } else if (STATE.craftingSlots[1] === null) {
+            STATE.craftingSlots[1] = invIndex;
+        }
+        updateAll();
+    }
+
+    function clearSlot(slotId) {
+        STATE.craftingSlots[slotId - 1] = null;
+        updateAll();
+    }
+
+    function cook() {
+        if (STATE.craftingSlots[0] === null || STATE.craftingSlots[1] === null) {
+            showMessage("需要两个食材！", "var(--danger)");
+            return;
+        }
+
+        const item1 = STATE.inventory[STATE.craftingSlots[0]];
+        const item2 = STATE.inventory[STATE.craftingSlots[1]];
+        
+        // Sort keys to match recipe dict
+        const recipeKey = [item1, item2].sort().join(',');
+        const recipe = RECIPES[recipeKey];
+
+        if (recipe) {
+            // Success
+            STATE.finishedDishes.push({...recipe});
+            
+            // Remove ingredients (reverse order so splice index doesn't shift)
+            const sortedIndices = [...STATE.craftingSlots].sort((a,b)=>b-a);
+            STATE.inventory.splice(sortedIndices[0], 1);
+            STATE.inventory.splice(sortedIndices[1], 1);
+
+            document.getElementById('slot-result').innerHTML = recipe.icon;
+            showMessage(`做出了 [${recipe.name}] !`, "var(--success)");
+            
+            STATE.craftingSlots = [null, null];
+            setTimeout(updateAll, 600); // Wait a bit to show result
+            updateAll();
+        } else {
+            // Dark cuisine
+            showMessage("黑暗料理！这两个不能组在一起！", "var(--danger)");
+            STATE.craftingSlots = [null, null];
+            updateAll();
+        }
+    }
+
+    function selectDishForServing(index) {
+        if (STATE.selectedDishIndex === index) {
+            STATE.selectedDishIndex = null; // deselect
+        } else {
+            STATE.selectedDishIndex = index;
+        }
+        updateAll();
+    }
+
+    function placeDishOnPlate(kidIndex) {
+        // If holding a dish and plate is empty
+        if (STATE.selectedDishIndex !== null && !STATE.kidsPlate[kidIndex]) {
+            const dish = STATE.finishedDishes[STATE.selectedDishIndex];
+            STATE.kidsPlate[kidIndex] = dish;
+            STATE.finishedDishes.splice(STATE.selectedDishIndex, 1);
+            STATE.selectedDishIndex = null;
+            updateAll();
+        } 
+        // If plate is not empty, return dish to tray
+        else if (STATE.kidsPlate[kidIndex]) {
+            STATE.finishedDishes.push(STATE.kidsPlate[kidIndex]);
+            STATE.kidsPlate[kidIndex] = null;
+            updateAll();
+        }
+    }
+
+    function showMessage(msg, color) {
+        const box = document.getElementById('message-box');
+        box.innerText = msg;
+        box.style.color = color;
+        setTimeout(() => box.innerText = '', 3000);
+    }
+
+    // --- 5. Core Game Loop Validation ---
+
+    function serveAndCheck() {
+        let allPassed = true;
+
+        STATE.kidsDef.forEach((kid, i) => {
+            const statusIcon = document.getElementById(`status-${i}`);
+            const avatar = document.getElementById(`avatar-${i}`);
+            
+            const result = kid.check(STATE.kidsPlate[i], i, STATE.kidsPlate);
+            
+            statusIcon.style.display = 'block';
+            if (result.ok) {
+                statusIcon.innerHTML = '✅';
+                statusIcon.style.color = 'var(--success)';
+                avatar.innerHTML = '😍'; // happy
+            } else {
+                statusIcon.innerHTML = '💢';
+                statusIcon.style.color = 'var(--danger)';
+                avatar.innerHTML = '😡'; // angry
+                console.log(`Kid ${kid.name} failed: ${result.msg}`);
+                
+                // Show tooltip with failure reason temp
+                const bubble = document.querySelectorAll('.speech-bubble')[i];
+                const orig = bubble.innerHTML;
+                bubble.innerHTML = `<span style="color:red; font-weight:bold;">${result.msg}</span>`;
+                setTimeout(() => bubble.innerHTML = orig, 3000);
+
+                allPassed = false;
+            }
+
+            // reset face after a while
+            setTimeout(() => {
+                avatar.innerHTML = kid.avatar;
+                statusIcon.style.display = 'none';
+            }, 3000);
+        });
+
+        if (allPassed) {
+            showMessage("太棒了！所有小朋友都吃得非常开心！过关！", "var(--success)");
+            // Confetti or next level logic could go here
+        } else {
+            showMessage("有小朋友不满意哦，把菜拿回来重新分配试试！", "var(--danger)");
+        }
+    }
+
+    // Init
+    updateAll();
+
+</script>
+</body>
+</html>
